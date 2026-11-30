@@ -16,7 +16,7 @@ async function loadResult() {
 
     try {
         const response = await fetch(
-            `https://ayumax-backend.onrender.com/assessment/${encodeURIComponent(assessmentId)}`,
+            `${window.API_URL}/assessment/${encodeURIComponent(assessmentId)}`,
             {
                 method: "GET",
                 credentials: "include"

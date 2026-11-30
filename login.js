@@ -10,7 +10,7 @@ loginForm.addEventListener("submit", async function(event) {
     const message = document.getElementById("login-message");
 
     try {
-        const response = await fetch("https://ayumax-backend.onrender.com/login", {
+        const response = await fetch(`${window.API_URL}/login`, {
             method: "POST",
             headers: {
                 "Content-Type": "application/json"

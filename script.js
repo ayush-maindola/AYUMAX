@@ -44,7 +44,7 @@ if (form) {
             console.log("STEP 1: Saving assessment");
 
             const saveResponse = await fetch(
-                "https://ayumax-backend.onrender.com/check-symptoms",
+                `${window.API_URL}/check-symptoms`,
                 {
                     method: "POST",
                     headers: {
@@ -79,7 +79,7 @@ if (form) {
                 "AYUMAX AI is analysing your symptoms...\n\nPlease wait.";
 
             const aiResponse = await fetch(
-                "https://ayumax-backend.onrender.com/analyze-symptoms",
+                `${window.API_URL}/analyze-symptoms`,
                 {
                     method: "POST",
                     headers: {

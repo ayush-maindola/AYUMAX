@@ -2,7 +2,7 @@
 const container = document.getElementById("history-container");
 const logoutBtn = document.getElementById("logout-btn");
 
-const API_URL = "https://ayumax-backend.onrender.com";
+const API_URL = window.API_URL;
 
 // Load assessment history
 async function loadHistory() {

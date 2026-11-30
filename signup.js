@@ -11,7 +11,7 @@ signupForm.addEventListener("submit", async function(event) {
     const message = document.getElementById("signup-message");
 
     try {
-        const response = await fetch("https://ayumax-backend.onrender.com/signup", {
+        const response = await fetch(`${window.API_URL}/signup`, {
             method: "POST",
             headers: {
                 "Content-Type": "application/json"

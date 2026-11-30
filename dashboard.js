@@ -5,7 +5,7 @@ const logoutBtn = document.getElementById("logout-btn");
 async function loadDashboard() {
     try {
         const response = await fetch(
-            "https://ayumax-backend.onrender.com/me",
+            `${window.API_URL}/me`,
             {
                 method: "GET",
                 credentials: "include"
@@ -36,7 +36,7 @@ if (logoutBtn) {
     logoutBtn.addEventListener("click", async function() {
         try {
             const response = await fetch(
-                "https://ayumax-backend.onrender.com/logout",
+                `${window.API_URL}/logout`,
                 {
                     method: "POST",
                     credentials: "include"
