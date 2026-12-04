@@ -1,0 +1,157 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AYUMAX | Report Reader</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+<div class="dashboard">
+
+    <aside class="sidebar">
+        <div class="logo">
+            <h1>✦ AYUMAX</h1>
+            <p>Your Health, Our Priority</p>
+        </div>
+
+        <nav>
+            <a href="index.html">⌂ Home</a>
+            <a href="dashboard.html">⌂ Dashboard</a>
+            <a href="symptoms.html">♡ Symptom Checker</a>
+            <a href="history.html">◷ Health History</a>
+            <a href="report-reader.html" class="active">▤ Report Reader</a>
+        </nav>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <span>AYUMAX HEALTH PORTAL</span>
+            <span>AI REPORT READER</span>
+        </header>
+
+        <section class="report-hero">
+
+            <div class="report-intro">
+                <span class="report-tag">✦ AI POWERED HEALTH INSIGHTS</span>
+
+                <h1>Understand Your<br>
+                    <span>Medical Reports.</span>
+                </h1>
+
+                <p>
+                    Medical reports can be confusing.
+                    Let AYUMAX explain your test results
+                    in simple and understandable language.
+                </p>
+
+                <div class="report-types">
+                    <div class="report-type-card">
+                        <span>🩸</span>
+                        <h3>CBC</h3>
+                        <p>Blood Count</p>
+                    </div>
+
+                    <div class="report-type-card">
+                        <span>🧪</span>
+                        <h3>LFT</h3>
+                        <p>Liver Function</p>
+                    </div>
+
+                    <div class="report-type-card">
+                        <span>🫧</span>
+                        <h3>KFT</h3>
+                        <p>Kidney Function</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="report-upload-box">
+
+                <div class="upload-heading">
+                    <div class="report-upload-icon">⇧</div>
+                    <div>
+                        <h2>Upload Your Report</h2>
+                        <p>Let AI help you understand your results.</p>
+                    </div>
+                </div>
+
+                <label for="report-file" class="report-drop-area">
+                    <div class="upload-file-icon">▤</div>
+                    <h3>Choose a file to upload</h3>
+                    <p>Click here to browse your device</p>
+                    <span>PDF, JPG or PNG • Max size will be specified</span>
+                </label>
+
+                <input
+                    type="file"
+                    id="report-file"
+                    accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png"
+                    hidden
+                >
+
+                <p id="file-name" class="report-file-name">
+                    No file selected
+                </p>
+
+                <button
+                    id="analyze-report-btn"
+                    class="primary-btn report-analyze-btn"
+                    disabled
+                >
+                    Analyze My Report →
+                </button>
+
+                <p class="report-secure-note">
+                    🔒 Your health information should remain private.
+                </p>
+
+            </div>
+
+        </section>
+
+        <section class="report-steps">
+            <h2>How It Works</h2>
+
+            <div class="report-steps-grid">
+                <div class="report-step">
+                    <span>01</span>
+                    <h3>Upload Report</h3>
+                    <p>Select your medical report.</p>
+                </div>
+
+                <div class="report-step">
+                    <span>02</span>
+                    <h3>AI Analysis</h3>
+                    <p>AYUMAX reads your report values.</p>
+                </div>
+
+                <div class="report-step">
+                    <span>03</span>
+                    <h3>Understand Results</h3>
+                    <p>Get a simple explanation of your results.</p>
+                </div>
+            </div>
+        </section>
+
+        <p class="medical-note">
+            AYUMAX provides educational health information, not a medical diagnosis.
+            Always consult a qualified healthcare professional.
+        </p>
+        <section id="report-result" class="report-result" hidden>
+
+            <h2>Your Report Analysis</h2>
+            <div id="report-analysis"></div>
+            
+        </section>
+
+
+    </main>
+</div>
+</body>
+<script src="config.js"></script>
+<script src="report-reader.js"></script>
+</html>

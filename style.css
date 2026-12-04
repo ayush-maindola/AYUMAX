@@ -107,11 +107,25 @@ button {
 }
 
 .hero-visual {
-    width: 280px;
-    height: 280px;
+    flex: 1;
+    min-width: 0;
+    min-height: 480px;
     position: relative;
-    display: grid;
-    place-items: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: visible;
+}
+
+.hero-visual::before {
+    content: "";
+    position: absolute;
+    width: 75%;
+    height: 75%;
+    background: #00cfff;
+    filter: blur(110px);
+    opacity: 0.13;
+    border-radius: 50%;
 }
 
 .orb {
@@ -211,8 +225,26 @@ footer small {
     }
 
     .hero-visual {
-        margin-top: 35px;
-        transform: scale(0.8);
+        width: 100%;
+        min-height: 320px;
+        margin-top: 20px;
+        transform: none;
+    }
+    
+    .hero-image {
+        position: relative;
+        z-index: 1;
+        display: block;
+        width: 125%;
+        max-width: 680px;
+        height: auto;
+        object-fit: contain;
+        mix-blend-mode: screen;
+        filter: drop-shadow(0 0 35px rgba(0, 207, 255, 0.2));
+
+        -webkit-mask-image: linear-gradient(to bottom, black 85%, transparent 100%);
+        mask-image: linear-gradient(to bottom, black 85%, transparent 100%);
+        
     }
 
     .feature-grid {
@@ -1229,4 +1261,395 @@ footer small {
     border-radius: 8px;
     color: white;
     text-decoration: none;
+}
+
+/* ===== AYUMAX REPORT READER LAYOUT ===== */
+
+.report-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(320px, 0.9fr);
+    align-items: center;
+    gap: 35px;
+    padding: 35px 10px;
+    width: 100%;
+}
+
+.report-intro {
+    min-width: 0;
+}
+
+.report-tag {
+    display: inline-block;
+    color: #00d5d5;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.report-intro h1 {
+    font-size: clamp(32px, 4vw, 48px);
+    line-height: 1.2;
+    margin: 20px 0;
+}
+
+.report-intro h1 span {
+    color: #00d5d5;
+}
+
+.report-intro > p {
+    color: #a9bacb;
+    line-height: 1.8;
+    max-width: 460px;
+    font-size: 15px;
+}
+
+.report-types {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 30px;
+}
+
+.report-type-card {
+    min-width: 0;
+    padding: 18px 12px;
+    background: #071a33;
+    border: 1px solid #1b3a50;
+    border-radius: 14px;
+    transition: 0.3s;
+}
+
+.report-type-card:hover {
+    transform: translateY(-5px);
+    border-color: #00d5d5;
+    box-shadow: 0 0 18px #00d5d522;
+}
+
+.report-type-card span {
+    font-size: 27px;
+}
+
+.report-type-card h3 {
+    margin: 12px 0 5px;
+    color: white;
+}
+
+.report-type-card p {
+    color: #91a9ba;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.report-upload-box {
+    min-width: 0;
+    padding: 28px;
+    background: #071a33;
+    border: 1px solid #008cff;
+    border-radius: 18px;
+    box-shadow: 0 0 25px #008cff22;
+}
+
+.upload-heading {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.upload-heading h2 {
+    font-size: 21px;
+    margin-bottom: 7px;
+}
+
+.upload-heading p {
+    color: #91a9ba;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.report-upload-icon {
+    flex-shrink: 0;
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    background: #063b70;
+    color: #00d5d5;
+    border-radius: 13px;
+    font-size: 27px;
+}
+
+.report-drop-area {
+    display: block;
+    padding: 30px 15px;
+    text-align: center;
+    background: #091a29;
+    border: 2px dashed #236078;
+    border-radius: 14px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.report-drop-area:hover {
+    border-color: #00d5d5;
+    background: #0b2235;
+}
+
+.upload-file-icon {
+    font-size: 38px;
+    color: #00d5d5;
+    margin-bottom: 12px;
+}
+
+.report-drop-area h3 {
+    font-size: 17px;
+    margin-bottom: 10px;
+}
+
+.report-drop-area p {
+    color: #00d5d5;
+    font-size: 13px;
+    margin-bottom: 12px;
+}
+
+.report-drop-area span {
+    color: #91a9ba;
+    font-size: 11px;
+}
+
+.report-file-name {
+    color: #a9bacb;
+    font-size: 13px;
+    margin: 18px 0;
+    overflow-wrap: anywhere;
+}
+
+.report-analyze-btn {
+    width: 100%;
+    margin-top: 5px;
+}
+
+.report-analyze-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+.report-secure-note {
+    text-align: center;
+    color: #91a9ba;
+    font-size: 12px;
+    margin-top: 18px;
+}
+
+.report-steps {
+    margin-top: 25px;
+}
+
+.report-steps h2 {
+    font-size: 24px;
+    margin-bottom: 20px;
+}
+
+.report-steps-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.report-step {
+    padding: 22px;
+    background: #071a33;
+    border: 1px solid #1b3a50;
+    border-radius: 14px;
+    transition: 0.3s;
+}
+
+.report-step:hover {
+    border-color: #00d5d5;
+    transform: translateY(-4px);
+}
+
+.report-step span {
+    color: #00d5d5;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.report-step h3 {
+    margin: 12px 0 8px;
+}
+
+.report-step p {
+    color: #91a9ba;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+@media (max-width: 1050px) {
+    .report-hero {
+        grid-template-columns: 1fr;
+    }
+
+    .report-intro > p {
+        max-width: 600px;
+    }
+}
+
+@media (max-width: 600px) {
+    .report-hero {
+        padding: 20px 0;
+        gap: 25px;
+    }
+
+    .report-intro h1 {
+        font-size: 34px;
+    }
+
+    .report-upload-box {
+        padding: 18px;
+    }
+
+    .report-types {
+        gap: 8px;
+    }
+
+    .report-type-card {
+        padding: 13px 8px;
+    }
+
+    .report-steps-grid {
+        grid-template-columns: 1fr;
+    }
+}/* AYUMAX Homepage Hero Image */
+
+.hero-visual {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 1;
+    min-width: 0;
+}
+
+.hero-image {
+    position: relative;
+    z-index: 1;
+    width: 165%;
+    max-width: 900px;
+    height: auto;
+    object-fit: contain;
+
+    -webkit-mask-image: linear-gradient(
+        to bottom,
+        black 55%,
+        rgba(0,0,0,0.85) 75%,
+        rgba(0,0,0,0.4) 90%,
+        transparent 100%
+    );
+
+    mask-image: linear-gradient(
+        to bottom,
+        black 55%,
+        rgba(0,0,0,0.85) 75%,
+        rgba(0,0,0,0.4) 90%,
+        transparent 100%
+    );
+}
+/* AYUMAX About Section */
+
+.about {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 60px;
+    padding: 100px 10%;
+    background: linear-gradient(
+        135deg,
+        #071525,
+        #0b2033
+    );
+}
+
+.about-content {
+    flex: 1;
+    max-width: 600px;
+}
+
+.about-content h2 {
+    font-size: 48px;
+    color: #ffffff;
+    margin: 20px 0;
+}
+
+.about-content h2 span {
+    color: #00cfff;
+}
+
+.about-content p {
+    color: #a9bdcc;
+    line-height: 1.8;
+    margin-bottom: 16px;
+}
+
+.about-highlight {
+    flex: 1;
+    max-width: 380px;
+    padding: 35px;
+    border: 1px solid rgba(0, 207, 255, 0.25);
+    border-radius: 20px;
+    background: rgba(0, 207, 255, 0.06);
+    box-shadow: 0 0 35px rgba(0, 207, 255, 0.08);
+}
+
+.about-highlight h3 {
+    color: #00cfff;
+    font-size: 24px;
+    margin-bottom: 15px;
+}
+
+.about-highlight p {
+    color: #b4c7d5;
+    line-height: 1.7;
+}
+
+.founder {
+    margin-top: 35px;
+}
+
+.founder h3 {
+    color: #ffffff;
+    font-size: 24px;
+    margin: 12px 0 5px;
+}
+
+.founder p {
+    color: #00cfff;
+}
+
+/* Mobile Responsive */
+
+@media (max-width: 700px) {
+    .about {
+        flex-direction: column;
+        padding: 65px 7%;
+        align-items: stretch;
+        gap: 35px;
+    }
+
+    .about-content h2 {
+        font-size: 36px;
+    }
+
+    .about-highlight {
+        max-width: 100%;
+    }
+}
+.brand-tagline {
+    color: #00cfff;
+    font-size: 19px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    margin-top: 12px;
+    margin-bottom: 15px;
 }

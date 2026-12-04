@@ -8,15 +8,23 @@ from werkzeug.security import generate_password_hash, check_password_hash
 import os
 from dotenv import load_dotenv
 from google import genai
+from io import BytesIO
+from pypdf import PdfReader
+from google.genai import types
 
 load_dotenv()
 
 app = Flask(__name__)
+app.secret_key = os.environ.get("SECRET_KEY") or "ayumax-local-dev-secret"
+# Report upload security
+app.config["MAX_CONTENT_LENGTH"] = 11 * 1024 * 1024
 
-app.secret_key = os.environ.get("SECRET_KEY")
+MAX_REPORT_SIZE = 10 * 1024 * 1024
+
+app.secret_key = os.environ.get("SECRET_KEY") or "ayumax-local-dev-secret"
 
 app.config["SESSION_COOKIE_HTTPONLY"] = True
-app.config["SESSION_COOKIE_SAMESITE"] = "None"
+app.config["SESSION_COOKIE_SAMESITE"] = "Lax"
 app.config["SESSION_COOKIE_SECURE"] = (
     os.environ.get("SESSION_COOKIE_SECURE", "False").lower() == "true"
 )
@@ -399,5 +407,110 @@ def get_assessment(assessment_id):
 init_db()
 
 
+
+@app.route("/upload-report", methods=["POST"])
+def upload_report():
+    if not session.get("user_id"):
+        return jsonify({"error": "Please login first"}), 401
+
+    uploaded_file = request.files.get("report")
+
+    if not uploaded_file or not uploaded_file.filename:
+        return jsonify({"error": "Please select a report"}), 400
+
+    extension = uploaded_file.filename.rsplit(".", 1)[-1].lower()
+    allowed_types = ["pdf", "jpg", "jpeg", "png"]
+
+    if extension not in allowed_types:
+        return jsonify({"error": "Invalid file format"}), 400
+
+    file_data = uploaded_file.read(MAX_REPORT_SIZE + 1)
+
+    if len(file_data) > MAX_REPORT_SIZE:
+        return jsonify({"error": "File size exceeds 10 MB"}), 400
+
+    signatures = {
+        "pdf": b"%PDF-",
+        "jpg": b"\xff\xd8\xff",
+        "jpeg": b"\xff\xd8\xff",
+        "png": b"\x89PNG\r\n\x1a\n"
+    }
+
+    if not file_data.startswith(signatures[extension]):
+        return jsonify({"error": "File format does not match"}), 400
+
+    prompt = """
+    You are AYUMAX, a medical report explanation assistant.
+
+    Carefully examine the supplied medical report.
+
+    Rules:
+    1. Extract only values that are actually visible or readable.
+    2. Never invent missing test values, units or reference ranges.
+    3. Compare results with the reference ranges printed in the report.
+    4. Explain abnormal and normal values in simple language.
+    5. Clearly mention unclear or unreadable values.
+    6. Do not diagnose diseases or prescribe medicines.
+    7. Recommend discussing concerning results with a qualified doctor.
+    8. Format the explanation with headings and bullet points.
+    9. Include a disclaimer that this is educational information,
+       not a medical diagnosis.
+    """
+
+    try:
+        if extension == "pdf":
+            pdf = PdfReader(BytesIO(file_data))
+
+            report_text = "\n".join(
+                page.extract_text() or ""
+                for page in pdf.pages
+            )
+
+            if not report_text.strip():
+                return jsonify({
+                    "error": "No readable text found in this PDF. It may be scanned."
+                }), 400
+
+            response = client.models.generate_content(
+                model="gemini-3.5-flash-lite",
+                contents=prompt + "\n\nREPORT TEXT:\n" + report_text[:50000]
+            )
+
+        else:
+            mime_type = (
+                "image/png" if extension == "png"
+                else "image/jpeg"
+            )
+
+            response = client.models.generate_content(
+                model="gemini-3.5-flash-lite",
+                contents=[
+                    prompt,
+                    types.Part.from_bytes(
+                        data=file_data,
+                        mime_type=mime_type
+                    )
+                ]
+            )
+
+        if not response.text:
+            return jsonify({
+                "error": "AI could not generate an explanation. Try again."
+            }), 502
+
+        return jsonify({
+            "success": True,
+            "message": "Report analyzed successfully",
+            "filename": uploaded_file.filename,
+            "analysis": response.text
+        }), 200
+
+    except Exception as error:
+     print("REPORT ANALYSIS ERROR:", repr(error))
+
+    return jsonify({
+        "error": "Report analysis failed. Please try again later."
+    }), 503
+
 if __name__ == "__main__":
-    app.run(debug=False)
+    app.run(host="127.0.0.1", port=5000, debug=True)
