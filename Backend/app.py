@@ -24,7 +24,9 @@ MAX_REPORT_SIZE = 10 * 1024 * 1024
 app.secret_key = os.environ.get("SECRET_KEY") or "ayumax-local-dev-secret"
 
 app.config["SESSION_COOKIE_HTTPONLY"] = True
-app.config["SESSION_COOKIE_SAMESITE"] = "Lax"
+app.config["SESSION_COOKIE_SAMESITE"] = os.environ.get(
+    "SESSION_COOKIE_SAMESITE", "Lax"
+)
 app.config["SESSION_COOKIE_SECURE"] = (
     os.environ.get("SESSION_COOKIE_SECURE", "False").lower() == "true"
 )
